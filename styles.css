@@ -1624,3 +1624,8 @@ body:has(.farbwahl) .site-footer { padding-bottom: 72px; }
   .ang-hero-bild::before { inset: 12px -10px -12px 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .ang-foto { transition: none; } .ang:hover .ang-foto { transform: none; } }
+
+/* Kontaktformular: Spamschutz-Feld unsichtbar, Fehlermeldung */
+.nicht-ausfuellen { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-fehler { margin: 4px 0 12px; padding: 10px 14px; border-radius: 10px; background: #fdecea; color: #8a1f17; font-size: 15px; line-height: 1.5; }
+.btn[disabled] { opacity: .7; cursor: progress; }

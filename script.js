@@ -33,21 +33,50 @@
   const form = document.querySelector('[data-contact-form]');
   if (form) {
     const success = document.querySelector('[data-form-success]');
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      // Die Seite hat keinen Server: Wir öffnen das Mailprogramm mit dem fertigen Text.
-      const wert = (n) => (form.elements[n] ? form.elements[n].value.trim() : '');
-      const betreff = 'Anfrage: ' + wert('thema');
-      const text = wert('nachricht') + '\n\n' + wert('name') + '\n' + wert('email');
-      window.location.href = 'mailto:mail@erikakapeller.com?subject=' + encodeURIComponent(betreff)
-        + '&body=' + encodeURIComponent(text);
+    const fehler = document.querySelector('[data-form-error]');
+    const knopf = form.querySelector('button[type="submit"]');
+    const zeit = form.elements.t;
+    if (zeit) zeit.value = String(Date.now());
+    const texte = {
+      angaben: 'Bitte Name, eine gültige E-Mail-Adresse und deine Nachricht angeben.',
+      zuviel: 'Es wurden gerade sehr viele Nachrichten gesendet. Bitte versuch es später noch einmal.',
+      standard: 'Die Nachricht konnte leider nicht gesendet werden. Bitte versuch es noch einmal oder schreib mir direkt an mail@erikakapeller.com.'
+    };
+    const zeigeErfolg = () => {
       form.hidden = true;
       if (success) {
         success.classList.add('is-visible');
         success.setAttribute('tabindex', '-1');
         success.focus();
       }
+    };
+    const zeigeFehler = (grund) => {
+      if (!fehler) return;
+      fehler.textContent = texte[grund] || texte.standard;
+      fehler.hidden = false;
+    };
+    // Ohne JavaScript leitet das Skript zurück: ?gesendet=1 oder ?fehler=…
+    const adresse = new URLSearchParams(location.search);
+    if (adresse.get('gesendet') === '1') zeigeErfolg();
+    else if (adresse.get('fehler')) zeigeFehler(adresse.get('fehler'));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      if (fehler) fehler.hidden = true;
+      knopf.disabled = true;
+      const vorher = knopf.textContent;
+      knopf.textContent = 'Wird gesendet …';
+      try {
+        const r = await fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)), headers: { Accept: 'application/json' } });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d.ok) { zeigeErfolg(); return; }
+        zeigeFehler(d.grund);
+      } catch (_) {
+        zeigeFehler('standard');
+      }
+      knopf.disabled = false;
+      knopf.textContent = vorher;
     });
   }
 })();

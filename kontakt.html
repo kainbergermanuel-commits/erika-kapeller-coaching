@@ -71,8 +71,11 @@
 <div class="contact-grid">
 
     <!-- FORMULAR -->
-    <div class="form-card">
-      <form class="form" data-contact-form novalidate>
+    <div class="form-card" id="formular">
+      <form class="form" data-contact-form novalidate method="post" action="https://formular.erikakapeller.com/kontakt.php">
+        <!-- Spamschutz: unsichtbares Feld, nur Bots füllen es aus -->
+        <div class="nicht-ausfuellen" aria-hidden="true"><label for="website">Bitte leer lassen</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="t" value="">
         <div class="form-row">
           <div class="field">
             <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
@@ -101,15 +104,16 @@
           <label for="nachricht">Nachricht <span class="req" aria-hidden="true">*</span></label>
           <textarea id="nachricht" name="nachricht" placeholder="Erzähl mir kurz, was dich beschäftigt …" required></textarea>
         </div>
-        <p class="form-note">Der Knopf öffnet dein Mailprogramm mit der fertigen Nachricht, du schickst sie von dort ab. Mit dem Absenden erklärst du dich einverstanden, dass ich deine Angaben zur Bearbeitung deiner Anfrage verwende. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
-        <button type="submit" class="btn btn-primary">Nachricht vorbereiten</button>
+        <p class="form-note">Mit dem Absenden erklärst du dich einverstanden, dass ich deine Angaben zur Bearbeitung deiner Anfrage verwende. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+        <p class="form-fehler" data-form-error role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary">Nachricht senden</button>
       </form>
 
       <div class="form-success" data-form-success role="status">
         <span class="check" aria-hidden="true">✓</span>
         <div>
-          <h3>Fast geschafft!</h3>
-          <p>Dein Mailprogramm öffnet sich mit der fertigen Nachricht. Bitte dort noch auf „Senden“ tippen. Ich melde mich so bald wie möglich bei dir – in der Regel innerhalb von ein bis zwei Werktagen.</p>
+          <h3>Danke, deine Nachricht ist angekommen!</h3>
+          <p>Ich melde mich so bald wie möglich bei dir – in der Regel innerhalb von ein bis zwei Werktagen.</p>
         </div>
       </div>
     </div>
