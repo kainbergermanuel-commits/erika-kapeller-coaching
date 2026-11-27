@@ -217,3 +217,32 @@
   document.addEventListener('click', function () { liste.hidden = true; knopf.setAttribute('aria-expanded', 'false'); });
   setzen(start);
 })();
+
+/* mitlaufende Angebots-Leiste mit Markierung des aktuellen Angebots */
+(function () {
+  var orig = document.querySelector('.angebote-sprung');
+  if (!orig) return;
+  var leiste = orig.cloneNode(true);
+  leiste.className = 'sprung-leiste';
+  leiste.setAttribute('aria-hidden', 'true');
+  leiste.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+  document.body.appendChild(leiste);
+  var kopf = document.querySelector('.site-header');
+  var setzeTop = function () { if (kopf) leiste.style.setProperty('--sprung-top', Math.round(kopf.getBoundingClientRect().bottom) + 'px'); };
+  var artikel = [].slice.call(document.querySelectorAll('.ang[id]'));
+  var ende = document.querySelector('.ang-liste');
+  var tick = false;
+  var pruefe = function () {
+    tick = false; setzeTop();
+    var o = orig.getBoundingClientRect().bottom, e = ende.getBoundingClientRect().bottom;
+    leiste.classList.toggle('sichtbar', o < 0 && e > 200);
+    var akt = null;
+    artikel.forEach(function (a) { if (a.getBoundingClientRect().top < innerHeight * 0.4) akt = a.id; });
+    leiste.querySelectorAll('a').forEach(function (a) {
+      var an = a.getAttribute('href') === '#' + akt;
+      if (an !== a.classList.contains('is-aktiv')) { a.classList.toggle('is-aktiv', an); if (an) leiste.scrollLeft = a.offsetLeft - (leiste.clientWidth - a.offsetWidth) / 2; }
+    });
+  };
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(pruefe); } }, { passive: true });
+  addEventListener('resize', pruefe); pruefe();
+})();

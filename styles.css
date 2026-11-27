@@ -1629,3 +1629,25 @@ body:has(.farbwahl) .site-footer { padding-bottom: 72px; }
 .nicht-ausfuellen { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-fehler { margin: 4px 0 12px; padding: 10px 14px; border-radius: 10px; background: #fdecea; color: #8a1f17; font-size: 15px; line-height: 1.5; }
 .btn[disabled] { opacity: .7; cursor: progress; }
+
+/* feine Abschnittsmarke vor der Kleinüberschrift */
+main > section:not(.page-hero) .eyebrow::before {
+  content: ''; display: inline-block; vertical-align: middle;
+  width: 26px; height: 1px; margin: -2px 12px 0 0;
+  background: currentColor; opacity: .55;
+}
+/* mitlaufende Angebots-Leiste */
+.sprung-leiste {
+  position: fixed; left: 0; right: 0; z-index: 40; top: var(--sprung-top, 72px);
+  display: flex; gap: 8px; justify-content: center; flex-wrap: nowrap; overflow-x: auto;
+  padding: 10px 16px; scrollbar-width: none;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  opacity: 0; transform: translateY(-8px); pointer-events: none;
+  transition: opacity .3s, transform .3s;
+}
+.sprung-leiste.sichtbar { opacity: 1; transform: none; pointer-events: auto; }
+.sprung-leiste .filter-chip { font-size: 13px; padding: 6px 13px; white-space: nowrap; flex: none; }
+@media (max-width: 720px) { .sprung-leiste { justify-content: flex-start; } }
+.ang { scroll-margin-top: 150px; }
