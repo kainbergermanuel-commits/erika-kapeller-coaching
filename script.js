@@ -57,6 +57,9 @@
     };
     // Ohne JavaScript leitet das Skript zurück: ?gesendet=1 oder ?fehler=…
     const adresse = new URLSearchParams(location.search);
+    // Thema aus der Adresse vorwählen (?thema=paar)
+    const themaKey = adresse.get('thema');
+    if (themaKey) { const r = form.querySelector(`input[name="thema"][data-key="${CSS.escape(themaKey)}"]`); if (r) r.checked = true; }
     if (adresse.get('gesendet') === '1') zeigeErfolg();
     else if (adresse.get('fehler')) zeigeFehler(adresse.get('fehler'));
 

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261127a">
+<link rel="stylesheet" href="styles.css?v=20261129a">
 </head>
 <body>
 
@@ -86,20 +86,20 @@
             <input type="email" id="email" name="email" autocomplete="email" placeholder="name@beispiel.at" required>
           </div>
         </div>
-        <div class="field">
-          <label for="thema">Worum geht es?</label>
-          <select id="thema" name="thema">
-            <option>Kostenloses Klarheitsgespräch</option>
-            <option>Einzel-Coaching</option>
-            <option>Paar-Coaching</option>
-            <option>Familien-Coaching</option>
-            <option>Lern- &amp; LRS-Training</option>
-            <option>Onlinekurs KISMET</option>
-            <option>Vortrag / Workshop</option>
-            <option>Gratis E-Book „GFK in der Familie“</option>
-            <option>Etwas anderes</option>
-          </select>
-        </div>
+        <fieldset class="field thema-wahl">
+          <legend>Worum geht es?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="thema" value="Kostenloses Klarheitsgespräch" data-key="klarheit" checked><span>Kostenloses Klarheitsgespräch</span></label>
+            <label class="chip"><input type="radio" name="thema" value="Einzel-Coaching" data-key="einzel"><span>Einzel-Coaching</span></label>
+            <label class="chip"><input type="radio" name="thema" value="Paar-Coaching" data-key="paar"><span>Paar-Coaching</span></label>
+            <label class="chip"><input type="radio" name="thema" value="Familien-Coaching" data-key="familie"><span>Familien-Coaching</span></label>
+            <label class="chip"><input type="radio" name="thema" value="Lern- &amp; LRS-Training" data-key="lernen"><span>Lern- &amp; LRS-Training</span></label>
+            <label class="chip"><input type="radio" name="thema" value="Onlinekurs KISMET" data-key="kismet"><span>Onlinekurs KISMET</span></label>
+            <label class="chip"><input type="radio" name="thema" value="Vortrag / Workshop" data-key="vortrag"><span>Vortrag / Workshop</span></label>
+            <label class="chip"><input type="radio" name="thema" value="Gratis E-Book „GFK in der Familie“" data-key="ebook"><span>Gratis E-Book „GFK in der Familie“</span></label>
+            <label class="chip"><input type="radio" name="thema" value="Etwas anderes" data-key="anderes"><span>Etwas anderes</span></label>
+          </div>
+        </fieldset>
         <div class="field">
           <label for="nachricht">Nachricht <span class="req" aria-hidden="true">*</span></label>
           <textarea id="nachricht" name="nachricht" placeholder="Erzähl mir kurz, was dich beschäftigt …" required></textarea>
@@ -214,6 +214,6 @@
 
 </div>
 
-<script src="script.js?v=20261127a"></script>
+<script src="script.js?v=20261129a"></script>
 </body>
 </html>
